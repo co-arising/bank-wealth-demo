@@ -121,10 +121,10 @@
     "errors": []
   },
   "timingsMs": {
-    "tsMs": 1243,
-    "scalaMs": 17285,
+    "tsMs": 1382,
+    "scalaMs": 18186,
     "mutationMs": 0,
-    "totalMs": 18573
+    "totalMs": 19615
   },
-  "verifiedAt": "2026-11-29T01:07:55.923Z"
+  "verifiedAt": "2026-11-29T06:15:52.106Z"
 }

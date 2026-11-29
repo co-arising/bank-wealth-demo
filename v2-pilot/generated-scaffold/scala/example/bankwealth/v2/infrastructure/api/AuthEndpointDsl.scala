@@ -73,12 +73,16 @@ final class Endpoint @Inject()(cc: ControllerComponents)(implicit ec: ExecutionC
   }
 
   final class AuthedWriteBuilder[A](requireAuth: Boolean, requireTenant: Boolean, roles: Seq[String]) {
+    // Play-compatible Csrf-Token gate: unsafe methods require the header; "nocheck" is the explicit opt-out.
+    private def csrfAllows(req: Request[AnyContent]): Boolean = req.headers.get("Csrf-Token").isDefined
     def withRequest[R](fn: (AuthContext, Request[AnyContent], A) => Future[Either[ApiError, R]])(implicit reads: Reads[A], writes: Writes[R]): Action[AnyContent] =
       Action.async { req =>
         extractContext(req, requireAuth, requireTenant) match {
           case Left(err) => Future.successful(Status(err.status)(Json.obj("ok" -> false, "code" -> err.code, "message" -> err.message)))
           case Right(ctx) if !RoleGate.check(roles, ctx) =>
             Future.successful(Forbidden(Json.obj("ok" -> false, "code" -> "NOT_AUTHORIZED", "message" -> "insufficient role")))
+          case Right(ctx) if !csrfAllows(req) =>
+            Future.successful(Forbidden(Json.obj("ok" -> false, "code" -> "CSRF_MISSING", "message" -> "missing Csrf-Token header")))
           case Right(ctx) =>
             req.body.asJson.getOrElse(Json.obj()).validate[A].asEither match {
               case Left(errs) => Future.successful(BadRequest(Json.obj("ok" -> false, "code" -> "INVALID_JSON", "message" -> errs.toString)))
@@ -92,6 +96,8 @@ final class Endpoint @Inject()(cc: ControllerComponents)(implicit ec: ExecutionC
           case Left(err) => Future.successful(Status(err.status)(Json.obj("ok" -> false, "code" -> err.code, "message" -> err.message)))
           case Right(ctx) if !RoleGate.check(roles, ctx) =>
             Future.successful(Forbidden(Json.obj("ok" -> false, "code" -> "NOT_AUTHORIZED", "message" -> "insufficient role")))
+          case Right(ctx) if !csrfAllows(req) =>
+            Future.successful(Forbidden(Json.obj("ok" -> false, "code" -> "CSRF_MISSING", "message" -> "missing Csrf-Token header")))
           case Right(ctx) =>
             req.body.asJson.getOrElse(Json.obj()).validate[A].asEither match {
               case Left(errs) => Future.successful(BadRequest(Json.obj("ok" -> false, "code" -> "INVALID_JSON", "message" -> errs.toString)))
