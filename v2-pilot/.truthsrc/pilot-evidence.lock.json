@@ -1,15 +1,15 @@
 {
   "schemaVersion": "co-arising.pilot-evidence/v1",
   "truthsrc": {
-    "pinnedCommit": "04b7dee873e7514578443636eb39b86a1369ea10",
+    "pinnedCommit": "516f312642301bbcda00d3fe9e944bf6c2d73698",
     "pinnedVersion": "2.0.0",
-    "actualCommit": "04b7dee873e7514578443636eb39b86a1369ea10",
-    "actualShort": "04b7dee",
+    "actualCommit": "516f312642301bbcda00d3fe9e944bf6c2d73698",
+    "actualShort": "516f312",
     "pinMatched": true
   },
   "bank": {
-    "commit": "3e3522a91bdf020d9536c3d231b17e9a4b466a59",
-    "short": "3e3522a",
+    "commit": "51d9dcaf7c0302fb856473aaf934217906b362ad",
+    "short": "51d9dca",
     "branch": "feat/co-arising-v2-pilot",
     "canonicalSha256": "9e64c02039c3610e89b665b9d8afc6aefca32aaf02a434a4c49a46290ab41ac4"
   },
@@ -68,8 +68,8 @@
     "testabilityViolations": 0,
     "mutationTs": null,
     "mutationScala": null,
-    "verifiedAt": "2026-11-29T06:34:10.545Z"
+    "verifiedAt": "2026-11-29T07:28:29.992Z"
   },
-  "evidenceSha256": "c5b8b42bbd96c52a94f5bce9f52ff702009a70ef39243f33c4548a74217ada04",
-  "capturedAt": "2026-11-29T07:03:40.850Z"
+  "evidenceSha256": "ee6b0980e44e3de9fdca04b726d81d3a61e5ea9266b9f5911eac8229d03ad583",
+  "capturedAt": "2026-11-29T07:29:32.314Z"
 }
