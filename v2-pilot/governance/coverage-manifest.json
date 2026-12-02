@@ -1328,16 +1328,6 @@
       "rationale": "Generated zero-token Scala L1 domain value/entity/rule/computation under strict Onion domain purity"
     },
     {
-      "path": "v2-pilot/generated-scaffold/scala/example/bankwealth/v2/domain/values/BankCashAcknowledgement.scala",
-      "branch": "problem",
-      "tier": "D1",
-      "stage": "stage-3-generated",
-      "evidenceTier": "E1",
-      "contractRef": "scala-cqrs-play-service:2",
-      "shadowMode": "none",
-      "rationale": "Generated zero-token Scala L1 domain value/entity/rule/computation under strict Onion domain purity"
-    },
-    {
       "path": "v2-pilot/generated-scaffold/scala/example/bankwealth/v2/domain/values/Money.scala",
       "branch": "problem",
       "tier": "D1",
@@ -1349,16 +1339,6 @@
     },
     {
       "path": "v2-pilot/generated-scaffold/scala/example/bankwealth/v2/domain/values/NavDecimal.scala",
-      "branch": "problem",
-      "tier": "D1",
-      "stage": "stage-3-generated",
-      "evidenceTier": "E1",
-      "contractRef": "scala-cqrs-play-service:2",
-      "shadowMode": "none",
-      "rationale": "Generated zero-token Scala L1 domain value/entity/rule/computation under strict Onion domain purity"
-    },
-    {
-      "path": "v2-pilot/generated-scaffold/scala/example/bankwealth/v2/domain/values/TaBridgeAcknowledgement.scala",
       "branch": "problem",
       "tier": "D1",
       "stage": "stage-3-generated",
@@ -1946,6 +1926,106 @@
       "contractRef": "v2-handwritten-isolation",
       "shadowMode": "none",
       "rationale": "Handwritten fail-closed external PDP authorization isolation zone for Play controllers"
+    },
+    {
+      "path": "v2-pilot/generated-scaffold/scala/example/bankwealth/v2/application/readmodels/bank_order_readside/BankOrderReadsideDerivedSemantics.scala",
+      "branch": "problem",
+      "tier": "D2",
+      "stage": "stage-3-generated",
+      "evidenceTier": "E1",
+      "contractRef": "bank-order-view",
+      "shadowMode": "none",
+      "rationale": "Generated ReadSide derived-field semantics port interface"
+    },
+    {
+      "path": "v2-pilot/generated-scaffold/scala/example/bankwealth/v2/application/readmodels/bank_order_readside/BankOrderReadsideProjector.scala",
+      "branch": "problem",
+      "tier": "D2",
+      "stage": "stage-3-generated",
+      "evidenceTier": "E1",
+      "contractRef": "bank-order-view",
+      "shadowMode": "none",
+      "rationale": "Generated pure ReadSide event projector verified by BankOrderReadsideProjectionTckSpec"
+    },
+    {
+      "path": "v2-pilot/generated-scaffold/scala/example/bankwealth/v2/infrastructure/api/AggregateBackedServerSnapshotProvider.scala",
+      "branch": "solution",
+      "tier": "S2",
+      "stage": "stage-3-generated",
+      "evidenceTier": "E3",
+      "contractRef": "interfaces-http",
+      "shadowMode": "none",
+      "rationale": "Generated aggregate-backed server snapshot provider for Play authz controllers"
+    },
+    {
+      "path": "v2-pilot/generated-scaffold/scala/example/bankwealth/v2/infrastructure/connectors/AggregateCommandDispatcher.scala",
+      "branch": "solution",
+      "tier": "S1",
+      "stage": "stage-3-generated",
+      "evidenceTier": "E2",
+      "contractRef": "BankCashAdmissionEffect",
+      "shadowMode": "none",
+      "rationale": "Generated sharded aggregate command dispatcher bridge"
+    },
+    {
+      "path": "v2-pilot/generated-scaffold/scala/example/bankwealth/v2/infrastructure/connectors/ConnectorBackedOutboundConnectors.scala",
+      "branch": "solution",
+      "tier": "S1",
+      "stage": "stage-3-generated",
+      "evidenceTier": "E2",
+      "contractRef": "BankTaSubmissionEffect",
+      "shadowMode": "none",
+      "rationale": "Generated outbound connector facade backed by typed extern ports"
+    },
+    {
+      "path": "v2-pilot/generated-scaffold/scala/example/bankwealth/v2/infrastructure/connectors/WireClock.scala",
+      "branch": "solution",
+      "tier": "S2",
+      "stage": "stage-3-generated",
+      "evidenceTier": "E3",
+      "contractRef": "wire-clock-v1",
+      "shadowMode": "none",
+      "rationale": "Generated injectable deterministic clock abstraction for connectors"
+    },
+    {
+      "path": "v2-pilot/generated-scaffold/scala/example/bankwealth/v2/infrastructure/persistence/DomainEventDecoder.scala",
+      "branch": "solution",
+      "tier": "S2",
+      "stage": "stage-3-generated",
+      "evidenceTier": "E3",
+      "contractRef": "domain-proto-decoder",
+      "shadowMode": "none",
+      "rationale": "Generated journal Protobuf event envelope decoder for ReadSide & Policy projections"
+    },
+    {
+      "path": "v2-pilot/generated-scaffold/scala/example/bankwealth/v2/infrastructure/persistence/ProjectionOffsetStoreSchema.scala",
+      "branch": "solution",
+      "tier": "S2",
+      "stage": "stage-3-generated",
+      "evidenceTier": "E3",
+      "contractRef": "akka-projection-jdbc",
+      "shadowMode": "none",
+      "rationale": "Generated Akka Projection JDBC offset store DDL schema"
+    },
+    {
+      "path": "v2-pilot/generated-scaffold/scala/example/bankwealth/v2/interfaces/api/ApiAcknowledgements.scala",
+      "branch": "problem",
+      "tier": "D2",
+      "stage": "stage-3-generated",
+      "evidenceTier": "E1",
+      "contractRef": "CashFundPurchase",
+      "shadowMode": "none",
+      "rationale": "Generated consolidated API acknowledgement companion module"
+    },
+    {
+      "path": "v2-pilot/handwritten/scala/example/bankwealth/v2/infrastructure/projection/BankOrderReadsideDerivedSemanticsImpl.scala",
+      "branch": "problem",
+      "tier": "D2",
+      "stage": "stage-2-cloze",
+      "evidenceTier": "E1",
+      "contractRef": "bank-order-view",
+      "shadowMode": "none",
+      "rationale": "Handwritten @cloze isolation implementation for derived BankOrderView projection fields"
     }
   ]
 }

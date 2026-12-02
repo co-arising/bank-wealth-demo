@@ -22,7 +22,7 @@
     },
     {
       "path": "features/fundquota-reservesubscriptionquota.feature",
-      "sha256": "203bcce08cf8b5f0180cb451da2b54780fd75300122d57911af20580507fff75",
+      "sha256": "4e89a4d429cffaf051ff92e6c3cadaad6dc6ede1d734941416e3dbec95639ad6",
       "sourceFile": "fund-quota-reserve.ears",
       "sourceSha256": "61537682db1ba6f366b990ce0f5b318be3dab788013c007d2f11dbf1d9539198"
     },
@@ -33,14 +33,20 @@
       "sourceSha256": "cc348b961d4970a106bf7af29984ea1b43246e79d5bbdb59085b10247f3571cc"
     },
     {
+      "path": "scala/example/bankwealth/v2/application/readmodels/bank_order_readside/BankOrderReadsideProjectionTckSpec.scala",
+      "sha256": "a57d39853a86a3757254fb2ee7e5ae0113aaedfbdc1cd0b6479d24c97b175bc3",
+      "sourceFile": "readModels/bank-order-view",
+      "sourceSha256": "868f95f840a794ac6f848466cd14171cab57a625da354230b85c7a6bfd994feb"
+    },
+    {
       "path": "scala/example/bankwealth/v2/application/services/CashFundPurchaseEarsSpec.scala",
-      "sha256": "9d4a2fcae4cfb2ff1399b79ae6ec7a89eb9e77acbe8299fc2c7830f5a5f8652d",
+      "sha256": "fde5e983124917a4a0227d50cbcea67b6813da1d2de4f0343a7f462460d3d2b2",
       "sourceFile": "cash-fund-purchase.story.ears",
       "sourceSha256": "b5628bbaabd7037df8435d400c454b1ce8f007af14956b2ee46c562919d7cc41"
     },
     {
       "path": "scala/example/bankwealth/v2/application/services/TaBridgeSettlementEarsSpec.scala",
-      "sha256": "e8b4ee68b55585e92336b7c6c847734c40c83aa82190da9fda8399c7acc3eea0",
+      "sha256": "3e3f7f6d3f9788107cdd307931ba9973410d87e9215b39ef68501fc494808510",
       "sourceFile": "ta-bridge-settlement.integration.ears",
       "sourceSha256": "cc348b961d4970a106bf7af29984ea1b43246e79d5bbdb59085b10247f3571cc"
     },
@@ -58,15 +64,15 @@
     },
     {
       "path": "scala/example/bankwealth/v2/domain/invariants/FundQuotaReserveSubscriptionQuotaEarsSpec.scala",
-      "sha256": "710665c16f1b0f3fb1b85290dc85be710d1be43ea5b036cf45639472f96fda18",
+      "sha256": "ff00b496c16acd4bc149ebe55cc9e782ae9e0f9257d50f34d306852431d454f4",
       "sourceFile": "fund-quota-reserve.ears",
       "sourceSha256": "61537682db1ba6f366b990ce0f5b318be3dab788013c007d2f11dbf1d9539198"
     },
     {
       "path": "scala/example/bankwealth/v2/interfaces/http/InterfacesHttpSpec.scala",
-      "sha256": "cf37f1e3277677eeaede38ff29baacbe67f8f51e0fc4e565156ac8387680fbc1",
+      "sha256": "1b194affb9ff837afd9eab1cc14d95760e03a7a7b44789d78e857b152019d404",
       "sourceFile": "interfaces/http",
-      "sourceSha256": "0fb96fded72fd36ccbbd56a5ff260b2ffb67569e6f6b8b0f12c839a359520ae2"
+      "sourceSha256": "868f95f840a794ac6f848466cd14171cab57a625da354230b85c7a6bfd994feb"
     },
     {
       "path": "ts/cash-fund-purchase.ears.spec.ts",
@@ -88,15 +94,15 @@
     },
     {
       "path": "ts/fund-quota-reserve-subscription-quota.ears.spec.ts",
-      "sha256": "b2fbb1018cdaa0748093d0f2737ae9dbc6abed37be1fd0a70e999e49043c0ca2",
+      "sha256": "56b42691308aeb56e29437a3971ad8765794b76155a3951da182a8fcf24b9c8f",
       "sourceFile": "fund-quota-reserve.ears",
       "sourceSha256": "61537682db1ba6f366b990ce0f5b318be3dab788013c007d2f11dbf1d9539198"
     },
     {
       "path": "ts/interfaces-http.ears.spec.ts",
-      "sha256": "d77cce5d2cf4013a14d4b92aa5d18dcdd4913c14daae7fb116a960931a074650",
+      "sha256": "c553d91e3aedcb2e46539540b3f565ee3637ca1233bce14d1e711736c8873aa2",
       "sourceFile": "interfaces/http",
-      "sourceSha256": "0fb96fded72fd36ccbbd56a5ff260b2ffb67569e6f6b8b0f12c839a359520ae2"
+      "sourceSha256": "868f95f840a794ac6f848466cd14171cab57a625da354230b85c7a6bfd994feb"
     },
     {
       "path": "ts/ta-bridge-settlement.ears.spec.ts",

@@ -14,11 +14,11 @@ final class TaBridgeSettlementEarsSpec extends AnyFunSuite {
     val pins = ListBuffer.empty[(String, Map[String, Any])]
     val dispatches = ListBuffer.empty[(String, Map[String, Any])]
     val externs = new TaBridgeSettlementExternPorts {
-      override def submissionPinned(orderId: Any): Boolean = false
-      override def taReceiptAuthentic(orderId: Any): Boolean = false
-      override def taOutcomeConfirmed(orderId: Any): Boolean = false
-      override def taOutcomeRejected(orderId: Any): Boolean = false
-      override def taAbsenceConfirmed(orderId: Any): Boolean = false
+      override def submissionPinned(orderId: String): Boolean = false
+      override def taReceiptAuthentic(orderId: String): Boolean = false
+      override def taOutcomeConfirmed(orderId: String): Boolean = false
+      override def taOutcomeRejected(orderId: String): Boolean = false
+      override def taAbsenceConfirmed(orderId: String): Boolean = false
     }
     val effects = new TaBridgeSettlementEffectsPort {
       override def pin(artifact: String, inputs: Map[String, Any]): Unit = pins += ((artifact, inputs))
@@ -43,11 +43,11 @@ final class TaBridgeSettlementEarsSpec extends AnyFunSuite {
     val pins = ListBuffer.empty[(String, Map[String, Any])]
     val dispatches = ListBuffer.empty[(String, Map[String, Any])]
     val externs = new TaBridgeSettlementExternPorts {
-      override def submissionPinned(orderId: Any): Boolean = true
-      override def taReceiptAuthentic(orderId: Any): Boolean = false
-      override def taOutcomeConfirmed(orderId: Any): Boolean = false
-      override def taOutcomeRejected(orderId: Any): Boolean = false
-      override def taAbsenceConfirmed(orderId: Any): Boolean = false
+      override def submissionPinned(orderId: String): Boolean = true
+      override def taReceiptAuthentic(orderId: String): Boolean = false
+      override def taOutcomeConfirmed(orderId: String): Boolean = false
+      override def taOutcomeRejected(orderId: String): Boolean = false
+      override def taAbsenceConfirmed(orderId: String): Boolean = false
     }
     val effects = new TaBridgeSettlementEffectsPort {
       override def pin(artifact: String, inputs: Map[String, Any]): Unit = pins += ((artifact, inputs))
@@ -72,11 +72,11 @@ final class TaBridgeSettlementEarsSpec extends AnyFunSuite {
     val pins = ListBuffer.empty[(String, Map[String, Any])]
     val dispatches = ListBuffer.empty[(String, Map[String, Any])]
     val externs = new TaBridgeSettlementExternPorts {
-      override def submissionPinned(orderId: Any): Boolean = true
-      override def taReceiptAuthentic(orderId: Any): Boolean = true
-      override def taOutcomeConfirmed(orderId: Any): Boolean = true
-      override def taOutcomeRejected(orderId: Any): Boolean = false
-      override def taAbsenceConfirmed(orderId: Any): Boolean = false
+      override def submissionPinned(orderId: String): Boolean = true
+      override def taReceiptAuthentic(orderId: String): Boolean = true
+      override def taOutcomeConfirmed(orderId: String): Boolean = true
+      override def taOutcomeRejected(orderId: String): Boolean = false
+      override def taAbsenceConfirmed(orderId: String): Boolean = false
     }
     val effects = new TaBridgeSettlementEffectsPort {
       override def pin(artifact: String, inputs: Map[String, Any]): Unit = pins += ((artifact, inputs))
@@ -108,11 +108,11 @@ final class TaBridgeSettlementEarsSpec extends AnyFunSuite {
     val pins = ListBuffer.empty[(String, Map[String, Any])]
     val dispatches = ListBuffer.empty[(String, Map[String, Any])]
     val externs = new TaBridgeSettlementExternPorts {
-      override def submissionPinned(orderId: Any): Boolean = true
-      override def taReceiptAuthentic(orderId: Any): Boolean = true
-      override def taOutcomeConfirmed(orderId: Any): Boolean = false
-      override def taOutcomeRejected(orderId: Any): Boolean = true
-      override def taAbsenceConfirmed(orderId: Any): Boolean = false
+      override def submissionPinned(orderId: String): Boolean = true
+      override def taReceiptAuthentic(orderId: String): Boolean = true
+      override def taOutcomeConfirmed(orderId: String): Boolean = false
+      override def taOutcomeRejected(orderId: String): Boolean = true
+      override def taAbsenceConfirmed(orderId: String): Boolean = false
     }
     val effects = new TaBridgeSettlementEffectsPort {
       override def pin(artifact: String, inputs: Map[String, Any]): Unit = pins += ((artifact, inputs))
@@ -141,11 +141,11 @@ final class TaBridgeSettlementEarsSpec extends AnyFunSuite {
     val pins = ListBuffer.empty[(String, Map[String, Any])]
     val dispatches = ListBuffer.empty[(String, Map[String, Any])]
     val externs = new TaBridgeSettlementExternPorts {
-      override def submissionPinned(orderId: Any): Boolean = true
-      override def taReceiptAuthentic(orderId: Any): Boolean = true
-      override def taOutcomeConfirmed(orderId: Any): Boolean = false
-      override def taOutcomeRejected(orderId: Any): Boolean = false
-      override def taAbsenceConfirmed(orderId: Any): Boolean = false
+      override def submissionPinned(orderId: String): Boolean = true
+      override def taReceiptAuthentic(orderId: String): Boolean = true
+      override def taOutcomeConfirmed(orderId: String): Boolean = false
+      override def taOutcomeRejected(orderId: String): Boolean = false
+      override def taAbsenceConfirmed(orderId: String): Boolean = false
     }
     val effects = new TaBridgeSettlementEffectsPort {
       override def pin(artifact: String, inputs: Map[String, Any]): Unit = pins += ((artifact, inputs))

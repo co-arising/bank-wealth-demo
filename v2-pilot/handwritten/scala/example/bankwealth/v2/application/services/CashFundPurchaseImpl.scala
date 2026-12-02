@@ -24,9 +24,9 @@ object CashFundPurchaseImpl extends CashFundPurchaseHandler {
         view = Map("paymentCompleted" -> paymentCompleted, "taFinalized" -> taFinalized)
       ))
     } else {
-      val principal = req.payload.getOrElse("principal", "")
-      val clientRequestId = req.payload.getOrElse("clientRequestId", "")
-      val fundCode = req.payload.getOrElse("fundCode", "")
+      val principal = req.payload.get("principal").map(_.toString).getOrElse("")
+      val clientRequestId = req.payload.get("clientRequestId").map(_.toString).getOrElse("")
+      val fundCode = req.payload.get("fundCode").map(_.toString).getOrElse("")
       val amountMap = req.payload.get("amount")
         .collect { case m: Map[_, _] => m.asInstanceOf[Map[String, Any]] }
         .getOrElse(Map.empty[String, Any])
@@ -43,6 +43,8 @@ object CashFundPurchaseImpl extends CashFundPurchaseHandler {
           Left(iMadzError("INVALID_CASH_SUBMIT", "US-CFP-02"))
         } else {
           // Never trust client-supplied operationId, investorAccountId, or fundCollectionAccountId ([AX-APP-1])
+          val typedMoney = example.bankwealth.v2.domain.values.Money.create(parsedAmount.get, currency)
+            .getOrElse(example.bankwealth.v2.domain.values.Money.Zero)
           val sanitizedAmount: Map[String, Any] = Map("currency" -> currency, "amount" -> parsedAmount.get.toString)
           val sanitizedPayload: Map[String, Any] = Map(
             "principal" -> principal,
@@ -59,7 +61,7 @@ object CashFundPurchaseImpl extends CashFundPurchaseHandler {
               responseType = Some("BankCashAcknowledgement"),
               response = Map("replayed" -> false, "accepted" -> true)
             ))
-          } else if (externs.payloadMatchesOriginal(principal, clientRequestId, fundCode, sanitizedAmount)) {
+          } else if (externs.payloadMatchesOriginal(principal, clientRequestId, fundCode, typedMoney)) {
             Right(CashFundPurchaseSuccessResponse(
               ruleId = "US-CFP-04",
               responseType = Some("BankCashAcknowledgement"),

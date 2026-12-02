@@ -2,7 +2,7 @@
   "schemaVersion": "co-arising.truthsrc-pin/v1",
   "repository": "co-arising/metarch-truthsrc",
   "branch": "main",
-  "version": "2.0.0",
-  "commit": "df54bbbb88592228288e6e12d7faf2b381828ba3",
-  "pinnedAt": "2026-11-29"
+  "version": "2.1.0",
+  "commit": "2d181b477dc2f6966d6a37bfd025b65e156bfe9e",
+  "pinnedAt": "2026-12-01"
 }

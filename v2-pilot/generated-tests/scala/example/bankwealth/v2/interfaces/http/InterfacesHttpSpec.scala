@@ -1,5 +1,5 @@
 // LOCKED EXECUTABLE INTERFACES HTTP ORACLE — 1.0 STRICT-GOVERNANCE ARCHITECTURE (DO NOT MODIFY)
-// canonicalSha256: 0fb96fded72fd36ccbbd56a5ff260b2ffb67569e6f6b8b0f12c839a359520ae2
+// canonicalSha256: 868f95f840a794ac6f848466cd14171cab57a625da354230b85c7a6bfd994feb
 // layer: interfaces | tests HttpRouter, Controllers, and OnionBootstrap DI composition
 package example.bankwealth.v2.interfaces.http
 
@@ -150,11 +150,11 @@ final class InterfacesHttpSpec extends AnyFunSuite {
   // @CoArisingSpec(id="HTTP_US-CFP-01", witness="interfaces-http-us-cfp-01")
   test("[HTTP_US-CFP-01] POST /api/v1/bankwealth/bank-cash-submit-port/submit -> HTTP 401") {
     val externs = new CashFundPurchaseExternPorts {
-      override def sessionAuthenticated(principal: Any): Boolean = false
+      override def sessionAuthenticated(principal: String): Boolean = false
       override def originAndCsrfValid(): Boolean = false
-      override def fundCodeActive(fundCode: Any): Boolean = false
-      override def requestExists(principal: Any, clientRequestId: Any): Boolean = false
-      override def payloadMatchesOriginal(principal: Any, clientRequestId: Any, fundCode: Any, amount: Any): Boolean = false
+      override def fundCodeActive(fundCode: String): Boolean = false
+      override def requestExists(principal: String, clientRequestId: String): Boolean = false
+      override def payloadMatchesOriginal(principal: String, clientRequestId: String, fundCode: String, amount: example.bankwealth.v2.domain.values.Money): Boolean = false
     }
     val auth = new RoleBasedAuthority(_ => Some(Principal("principal-1", Set("investor"), tenantId = Some("t-1"), attributes = Map.empty, entitlements = Set.empty)))
     val rt = OnionBootstrap.createRuntime(cashFundPurchaseHandler = Some(CashFundPurchaseImpl), cashFundPurchaseExterns = Some(externs), authority = auth)
@@ -168,11 +168,11 @@ final class InterfacesHttpSpec extends AnyFunSuite {
   // @CoArisingSpec(id="HTTP_US-CFP-03", witness="interfaces-http-us-cfp-03")
   test("[HTTP_US-CFP-03] POST /api/v1/bankwealth/bank-cash-submit-port/submit -> HTTP 200") {
     val externs = new CashFundPurchaseExternPorts {
-      override def sessionAuthenticated(principal: Any): Boolean = true
+      override def sessionAuthenticated(principal: String): Boolean = true
       override def originAndCsrfValid(): Boolean = true
-      override def fundCodeActive(fundCode: Any): Boolean = true
-      override def requestExists(principal: Any, clientRequestId: Any): Boolean = false
-      override def payloadMatchesOriginal(principal: Any, clientRequestId: Any, fundCode: Any, amount: Any): Boolean = false
+      override def fundCodeActive(fundCode: String): Boolean = true
+      override def requestExists(principal: String, clientRequestId: String): Boolean = false
+      override def payloadMatchesOriginal(principal: String, clientRequestId: String, fundCode: String, amount: example.bankwealth.v2.domain.values.Money): Boolean = false
     }
     val auth = new RoleBasedAuthority(_ => Some(Principal("principal-1", Set("investor"), tenantId = Some("t-1"), attributes = Map.empty, entitlements = Set.empty)))
     val rt = OnionBootstrap.createRuntime(cashFundPurchaseHandler = Some(CashFundPurchaseImpl), cashFundPurchaseExterns = Some(externs), authority = auth)
@@ -185,11 +185,11 @@ final class InterfacesHttpSpec extends AnyFunSuite {
   // @CoArisingSpec(id="HTTP_TA-BR-01", witness="interfaces-http-ta-br-01")
   test("[HTTP_TA-BR-01] POST /api/v1/bankwealth/bank-ta-bridge-port/ingest-outcome -> HTTP 404") {
     val externs = new TaBridgeSettlementExternPorts {
-      override def submissionPinned(orderId: Any): Boolean = false
-      override def taReceiptAuthentic(orderId: Any): Boolean = false
-      override def taOutcomeConfirmed(orderId: Any): Boolean = false
-      override def taOutcomeRejected(orderId: Any): Boolean = false
-      override def taAbsenceConfirmed(orderId: Any): Boolean = false
+      override def submissionPinned(orderId: String): Boolean = false
+      override def taReceiptAuthentic(orderId: String): Boolean = false
+      override def taOutcomeConfirmed(orderId: String): Boolean = false
+      override def taOutcomeRejected(orderId: String): Boolean = false
+      override def taAbsenceConfirmed(orderId: String): Boolean = false
     }
     val auth = new RoleBasedAuthority(_ => Some(Principal("principal-1", Set("ta-bridge-service"), tenantId = Some("t-1"), attributes = Map.empty, entitlements = Set.empty)))
     val rt = OnionBootstrap.createRuntime(taBridgeSettlementHandler = Some(TaBridgeSettlementImpl), taBridgeSettlementExterns = Some(externs), authority = auth)
@@ -203,11 +203,11 @@ final class InterfacesHttpSpec extends AnyFunSuite {
   // @CoArisingSpec(id="HTTP_TA-BR-03", witness="interfaces-http-ta-br-03")
   test("[HTTP_TA-BR-03] POST /api/v1/bankwealth/bank-ta-bridge-port/ingest-outcome -> HTTP 200") {
     val externs = new TaBridgeSettlementExternPorts {
-      override def submissionPinned(orderId: Any): Boolean = true
-      override def taReceiptAuthentic(orderId: Any): Boolean = true
-      override def taOutcomeConfirmed(orderId: Any): Boolean = true
-      override def taOutcomeRejected(orderId: Any): Boolean = false
-      override def taAbsenceConfirmed(orderId: Any): Boolean = false
+      override def submissionPinned(orderId: String): Boolean = true
+      override def taReceiptAuthentic(orderId: String): Boolean = true
+      override def taOutcomeConfirmed(orderId: String): Boolean = true
+      override def taOutcomeRejected(orderId: String): Boolean = false
+      override def taAbsenceConfirmed(orderId: String): Boolean = false
     }
     val auth = new RoleBasedAuthority(_ => Some(Principal("principal-1", Set("ta-bridge-service"), tenantId = Some("t-1"), attributes = Map.empty, entitlements = Set.empty)))
     val rt = OnionBootstrap.createRuntime(taBridgeSettlementHandler = Some(TaBridgeSettlementImpl), taBridgeSettlementExterns = Some(externs), authority = auth)

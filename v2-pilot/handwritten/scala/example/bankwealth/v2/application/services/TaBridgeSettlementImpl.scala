@@ -7,7 +7,7 @@ import net.imadz.common.CommonTypes.iMadzError
 object TaBridgeSettlementImpl extends TaBridgeSettlementHandler {
   override def handle(req: TaBridgeSettlementRequest, externs: TaBridgeSettlementExternPorts, effects: TaBridgeSettlementEffectsPort): Either[iMadzError, TaBridgeSettlementSuccessResponse] = {
     // @cloze:start(ta-bridge-settlement)
-    val orderId = req.payload.getOrElse("orderId", "")
+    val orderId = req.payload.get("orderId").map(_.toString).getOrElse("")
     if (!externs.submissionPinned(orderId)) {
       Left(iMadzError("TA_UNKNOWN_ORIGINAL", "TA-BR-01"))
     } else if (!externs.taReceiptAuthentic(orderId)) {

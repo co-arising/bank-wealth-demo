@@ -1,7 +1,7 @@
 // LOCKED EXECUTABLE BDD/TDD ORACLE — 1.0 STRICT-GOVERNANCE ARCHITECTURE (DO NOT MODIFY)
 // source: fund-quota-reserve.ears
 // canonicalSha256: 86de0630fffd85abb89581bf45640d55c190245e3fb8e324ad0465b8f9f6e01f
-// testIrSha256: 27e417d123a3998fc9ba01dd567b82084985bf352178c5d744d8327aa35ec91a
+// testIrSha256: 895a937bd537625cc85d270a420da67630aa14e47252d913dc6b72ad2016bbb7
 // layer: domain | tier: L1 | logic: QF_AUFLIA
 package example.bankwealth.v2.domain.invariants
 
@@ -111,40 +111,6 @@ final class FundQuotaReserveSubscriptionQuotaEarsSpec extends AnyFunSuite {
 
   // @CoArisingSpec(id="QUOTA_RESERVED", witness="z3-qf_auflia-quota_reserved-primary")
   test("[QUOTA_RESERVED] (primary) ReserveSubscriptionQuota -> emit SubscriptionQuotaReserved") {
-    val state = FundQuotaEntity.State(minPurchase = BigDecimal("0.00"), maxSingleLimit = BigDecimal("0.00"), fundTotalUsed = BigDecimal("0.00"), fundTotalCap = BigDecimal("0.00"), perAccountCap = BigDecimal("0.00"), accountUsed = Map("" -> BigDecimal("0.00")))
-    val params = FundQuotaRuleParams.ReserveSubscriptionQuotaParams(accountId = "", amount = BigDecimal("0.00"))
-    val rule = new FundQuotaRules.ReserveSubscriptionQuotaRule(FundQuotaComputations.Noop)
-    val outcome = rule.apply(state, params)
-    outcome match {
-      case Right(events) =>
-        assert(events.map(_.getClass.getSimpleName) == List("SubscriptionQuotaReserved"))
-        val nextState = FundQuotaAxioms.replay(state, events)
-        assert(FundQuotaAxioms.checkAxioms(nextState).isEmpty)
-        assert(nextState.fundTotalUsed == BigDecimal("0.00"))
-        assert(nextState.accountUsed.get("").contains(BigDecimal("0.00")))
-      case Left(err) => fail(s"expected acceptance, got rejection: $err")
-    }
-  }
-
-  // @CoArisingSpec(id="QUOTA_RESERVED", witness="z3-qf_auflia-quota_reserved-secondary")
-  test("[QUOTA_RESERVED] (secondary) ReserveSubscriptionQuota -> emit SubscriptionQuotaReserved") {
-    val state = FundQuotaEntity.State(minPurchase = BigDecimal("0.01"), maxSingleLimit = BigDecimal("0.01"), fundTotalUsed = BigDecimal("0.01"), fundTotalCap = BigDecimal("0.02"), perAccountCap = BigDecimal("0.01"), accountUsed = Map("" -> BigDecimal("-0.01")))
-    val params = FundQuotaRuleParams.ReserveSubscriptionQuotaParams(accountId = "", amount = BigDecimal("0.01"))
-    val rule = new FundQuotaRules.ReserveSubscriptionQuotaRule(FundQuotaComputations.Noop)
-    val outcome = rule.apply(state, params)
-    outcome match {
-      case Right(events) =>
-        assert(events.map(_.getClass.getSimpleName) == List("SubscriptionQuotaReserved"))
-        val nextState = FundQuotaAxioms.replay(state, events)
-        assert(FundQuotaAxioms.checkAxioms(nextState).isEmpty)
-        assert(nextState.fundTotalUsed == BigDecimal("0.02"))
-        assert(nextState.accountUsed.get("").contains(BigDecimal("0.00")))
-      case Left(err) => fail(s"expected acceptance, got rejection: $err")
-    }
-  }
-
-  // @CoArisingSpec(id="QUOTA_RESERVED", witness="z3-qf_auflia-quota_reserved-boundary-1")
-  test("[QUOTA_RESERVED] (boundary-1) ReserveSubscriptionQuota -> emit SubscriptionQuotaReserved") {
     val state = FundQuotaEntity.State(minPurchase = BigDecimal("0.00"), maxSingleLimit = BigDecimal("0.00"), fundTotalUsed = BigDecimal("0.00"), fundTotalCap = BigDecimal("0.00"), perAccountCap = BigDecimal("0.00"), accountUsed = Map("id_2" -> BigDecimal("0.00")))
     val params = FundQuotaRuleParams.ReserveSubscriptionQuotaParams(accountId = "id_2", amount = BigDecimal("0.00"))
     val rule = new FundQuotaRules.ReserveSubscriptionQuotaRule(FundQuotaComputations.Noop)
@@ -155,6 +121,23 @@ final class FundQuotaReserveSubscriptionQuotaEarsSpec extends AnyFunSuite {
         val nextState = FundQuotaAxioms.replay(state, events)
         assert(FundQuotaAxioms.checkAxioms(nextState).isEmpty)
         assert(nextState.fundTotalUsed == BigDecimal("0.00"))
+        assert(nextState.accountUsed.get("id_2").contains(BigDecimal("0.00")))
+      case Left(err) => fail(s"expected acceptance, got rejection: $err")
+    }
+  }
+
+  // @CoArisingSpec(id="QUOTA_RESERVED", witness="z3-qf_auflia-quota_reserved-secondary")
+  test("[QUOTA_RESERVED] (secondary) ReserveSubscriptionQuota -> emit SubscriptionQuotaReserved") {
+    val state = FundQuotaEntity.State(minPurchase = BigDecimal("0.01"), maxSingleLimit = BigDecimal("0.01"), fundTotalUsed = BigDecimal("0.01"), fundTotalCap = BigDecimal("0.02"), perAccountCap = BigDecimal("0.01"), accountUsed = Map("id_2" -> BigDecimal("-0.01")))
+    val params = FundQuotaRuleParams.ReserveSubscriptionQuotaParams(accountId = "id_2", amount = BigDecimal("0.01"))
+    val rule = new FundQuotaRules.ReserveSubscriptionQuotaRule(FundQuotaComputations.Noop)
+    val outcome = rule.apply(state, params)
+    outcome match {
+      case Right(events) =>
+        assert(events.map(_.getClass.getSimpleName) == List("SubscriptionQuotaReserved"))
+        val nextState = FundQuotaAxioms.replay(state, events)
+        assert(FundQuotaAxioms.checkAxioms(nextState).isEmpty)
+        assert(nextState.fundTotalUsed == BigDecimal("0.02"))
         assert(nextState.accountUsed.get("id_2").contains(BigDecimal("0.00")))
       case Left(err) => fail(s"expected acceptance, got rejection: $err")
     }

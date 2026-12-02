@@ -2,7 +2,7 @@
   "schemaVersion": "co-arising.verify-v2/v1",
   "passed": true,
   "strict": true,
-  "canonicalSha256": "0fb96fded72fd36ccbbd56a5ff260b2ffb67569e6f6b8b0f12c839a359520ae2",
+  "canonicalSha256": "868f95f840a794ac6f848466cd14171cab57a625da354230b85c7a6bfd994feb",
   "expectedClozeRed": {
     "isExpectedTddRed": false,
     "unimplementedCount": 0,
@@ -11,8 +11,8 @@
   "manifestCheck": {
     "passed": true,
     "errors": [],
-    "verifiedFiles": 17,
-    "manifestSha256": "28b51383c082d560a2b5e36c29d778ac5b497535a0704d35142999b579c1918a"
+    "verifiedFiles": 18,
+    "manifestSha256": "a2ca1771f0b377e8538a3095b62ef1834151322e705769fbcc7b70b5d755be66"
   },
   "tsCheck": {
     "skipped": false,
@@ -37,6 +37,7 @@
     "classpathSource": "cache:/Users/zhongdj/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2",
     "exitCode": 0,
     "suiteClasses": [
+      "example.bankwealth.v2.application.readmodels.bank_order_readside.BankOrderReadsideProjectionTckSpec",
       "example.bankwealth.v2.application.services.CashFundPurchaseEarsSpec",
       "example.bankwealth.v2.application.services.TaBridgeSettlementEarsSpec",
       "example.bankwealth.v2.domain.invariants.CreditBalanceReserveFundsEarsSpec",
@@ -87,17 +88,27 @@
         "slotId": "fund-order-confirm-tashares",
         "file": "handwritten/scala/example/bankwealth/v2/domain/services/impl/FundOrderConfirmTASharesImpl.scala",
         "unimplemented": false
+      },
+      {
+        "slotId": "readside:bank-order-view:paymentCompleted",
+        "file": "handwritten/scala/example/bankwealth/v2/infrastructure/projection/BankOrderReadsideDerivedSemanticsImpl.scala",
+        "unimplemented": false
+      },
+      {
+        "slotId": "readside:bank-order-view:taFinalized",
+        "file": "handwritten/scala/example/bankwealth/v2/infrastructure/projection/BankOrderReadsideDerivedSemanticsImpl.scala",
+        "unimplemented": false
       }
     ]
   },
   "onionCheck": {
     "passed": true,
-    "checkedCount": 127,
+    "checkedCount": 134,
     "violations": []
   },
   "testabilityCheck": {
     "passed": true,
-    "checkedCount": 24,
+    "checkedCount": 25,
     "violations": []
   },
   "coverageCheck": {
@@ -108,23 +119,49 @@
     "tsBranchPct": null,
     "scalaStatementPct": null,
     "scalaBranchPct": null,
+    "scalaHandwrittenCoverage": null,
     "scoveragePath": null,
     "sbtCoverageRun": null,
     "errors": []
   },
   "mutationCheck": {
-    "enabled": false,
+    "enabled": true,
     "passed": true,
     "minKillRate": 100,
-    "ts": null,
-    "scala": null,
+    "ts": {
+      "skipped": false,
+      "vacuous": false,
+      "passed": true,
+      "total": 12,
+      "killed": 12,
+      "survived": [],
+      "killRate": 100
+    },
+    "scala": {
+      "skipped": false,
+      "vacuous": false,
+      "passed": true,
+      "total": 7,
+      "killed": 7,
+      "survived": [],
+      "killRate": 100,
+      "concurrency": 4
+    },
+    "handwritten": {
+      "skipped": true,
+      "passed": true,
+      "total": 0,
+      "killed": 0,
+      "survived": [],
+      "killRate": 100
+    },
     "errors": []
   },
   "timingsMs": {
-    "tsMs": 2767,
-    "scalaMs": 33792,
-    "mutationMs": 0,
-    "totalMs": 36655
+    "tsMs": 1085,
+    "scalaMs": 11502,
+    "mutationMs": 16080,
+    "totalMs": 28702
   },
-  "verifiedAt": "2026-11-29T07:28:29.992Z"
+  "verifiedAt": "2026-12-02T06:05:29.681Z"
 }

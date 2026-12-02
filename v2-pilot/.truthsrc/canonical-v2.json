@@ -3,7 +3,7 @@
   "system": "bank-wealth",
   "subdomain": "bankwealth",
   "context": "bankwealth",
-  "canonicalSha256": "0fb96fded72fd36ccbbd56a5ff260b2ffb67569e6f6b8b0f12c839a359520ae2",
+  "canonicalSha256": "868f95f840a794ac6f848466cd14171cab57a625da354230b85c7a6bfd994feb",
   "structures": {
     "roles": [
       {
@@ -5680,7 +5680,7 @@
                     "amount": "0.00",
                     "quota.fundTotalUsed": "0.00",
                     "quota.fundTotalCap": "0.00",
-                    "accountId": "",
+                    "accountId": "id_2",
                     "quota.perAccountCap": "0.00",
                     "quota.minPurchase": "0.00",
                     "quota.maxSingleLimit": "0.00"
@@ -5697,7 +5697,7 @@
                     "amount": "0.01",
                     "quota.fundTotalUsed": "0.01",
                     "quota.fundTotalCap": "0.02",
-                    "accountId": "",
+                    "accountId": "id_2",
                     "quota.perAccountCap": "0.01",
                     "quota.minPurchase": "0.01",
                     "quota.maxSingleLimit": "0.01"
@@ -5709,25 +5709,7 @@
                   },
                   "externs": {}
                 },
-                "boundaryWitnesses": [
-                  {
-                    "scalars": {
-                      "amount": "0.00",
-                      "quota.fundTotalUsed": "0.00",
-                      "quota.fundTotalCap": "0.00",
-                      "accountId": "id_2",
-                      "quota.perAccountCap": "0.00",
-                      "quota.minPurchase": "0.00",
-                      "quota.maxSingleLimit": "0.00"
-                    },
-                    "mapEntries": {
-                      "quota.accountUsed": {
-                        "accountId": "0.00"
-                      }
-                    },
-                    "externs": {}
-                  }
-                ],
+                "boundaryWitnesses": [],
                 "outcome": "emit SubscriptionQuotaReserved",
                 "actions": [
                   {
@@ -5804,7 +5786,7 @@
             ]
           }
         ],
-        "sha256": "27e417d123a3998fc9ba01dd567b82084985bf352178c5d744d8327aa35ec91a"
+        "sha256": "895a937bd537625cc85d270a420da67630aa14e47252d913dc6b72ad2016bbb7"
       }
     }
   ],
@@ -5993,6 +5975,10 @@
         "ruleId": "US-CFP-03",
         "trigger": "BankCashSubmitPort.submit",
         "target": "FundOrder.RecordCashRequestSource",
+        "entityIdBinding": {
+          "field": "id",
+          "source": "unbound"
+        },
         "bindings": [
           {
             "param": "principal",
@@ -6025,6 +6011,10 @@
         "ruleId": "US-CFP-03",
         "trigger": "BankCashSubmitPort.submit",
         "target": "FundOrder.RequestFundPurchaseSettlement",
+        "entityIdBinding": {
+          "field": "id",
+          "source": "unbound"
+        },
         "bindings": [
           {
             "param": "principal",
@@ -6057,6 +6047,10 @@
         "ruleId": "TA-BR-03",
         "trigger": "BankTaBridgePort.ingestOutcome",
         "target": "FundOrder.RecordFundTAConfirmed",
+        "entityIdBinding": {
+          "field": "id",
+          "source": "unbound"
+        },
         "bindings": [
           {
             "param": "shares",
@@ -6075,6 +6069,10 @@
         "ruleId": "TA-BR-04",
         "trigger": "BankTaBridgePort.ingestOutcome",
         "target": "FundOrder.RequestIndependentRefund",
+        "entityIdBinding": {
+          "field": "id",
+          "source": "unbound"
+        },
         "bindings": [
           {
             "param": "orderId",

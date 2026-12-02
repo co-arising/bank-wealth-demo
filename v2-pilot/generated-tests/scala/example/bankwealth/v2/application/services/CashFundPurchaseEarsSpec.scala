@@ -14,11 +14,11 @@ final class CashFundPurchaseEarsSpec extends AnyFunSuite {
     val pins = ListBuffer.empty[(String, Map[String, Any])]
     val dispatches = ListBuffer.empty[(String, Map[String, Any])]
     val externs = new CashFundPurchaseExternPorts {
-      override def sessionAuthenticated(principal: Any): Boolean = false
+      override def sessionAuthenticated(principal: String): Boolean = false
       override def originAndCsrfValid(): Boolean = false
-      override def fundCodeActive(fundCode: Any): Boolean = false
-      override def requestExists(principal: Any, clientRequestId: Any): Boolean = false
-      override def payloadMatchesOriginal(principal: Any, clientRequestId: Any, fundCode: Any, amount: Any): Boolean = false
+      override def fundCodeActive(fundCode: String): Boolean = false
+      override def requestExists(principal: String, clientRequestId: String): Boolean = false
+      override def payloadMatchesOriginal(principal: String, clientRequestId: String, fundCode: String, amount: example.bankwealth.v2.domain.values.Money): Boolean = false
     }
     val effects = new CashFundPurchaseEffectsPort {
       override def pin(artifact: String, inputs: Map[String, Any]): Unit = pins += ((artifact, inputs))
@@ -43,11 +43,11 @@ final class CashFundPurchaseEarsSpec extends AnyFunSuite {
     val pins = ListBuffer.empty[(String, Map[String, Any])]
     val dispatches = ListBuffer.empty[(String, Map[String, Any])]
     val externs = new CashFundPurchaseExternPorts {
-      override def sessionAuthenticated(principal: Any): Boolean = false
+      override def sessionAuthenticated(principal: String): Boolean = false
       override def originAndCsrfValid(): Boolean = false
-      override def fundCodeActive(fundCode: Any): Boolean = false
-      override def requestExists(principal: Any, clientRequestId: Any): Boolean = false
-      override def payloadMatchesOriginal(principal: Any, clientRequestId: Any, fundCode: Any, amount: Any): Boolean = false
+      override def fundCodeActive(fundCode: String): Boolean = false
+      override def requestExists(principal: String, clientRequestId: String): Boolean = false
+      override def payloadMatchesOriginal(principal: String, clientRequestId: String, fundCode: String, amount: example.bankwealth.v2.domain.values.Money): Boolean = false
     }
     val effects = new CashFundPurchaseEffectsPort {
       override def pin(artifact: String, inputs: Map[String, Any]): Unit = pins += ((artifact, inputs))
@@ -72,11 +72,11 @@ final class CashFundPurchaseEarsSpec extends AnyFunSuite {
     val pins = ListBuffer.empty[(String, Map[String, Any])]
     val dispatches = ListBuffer.empty[(String, Map[String, Any])]
     val externs = new CashFundPurchaseExternPorts {
-      override def sessionAuthenticated(principal: Any): Boolean = true
+      override def sessionAuthenticated(principal: String): Boolean = true
       override def originAndCsrfValid(): Boolean = true
-      override def fundCodeActive(fundCode: Any): Boolean = false
-      override def requestExists(principal: Any, clientRequestId: Any): Boolean = false
-      override def payloadMatchesOriginal(principal: Any, clientRequestId: Any, fundCode: Any, amount: Any): Boolean = false
+      override def fundCodeActive(fundCode: String): Boolean = false
+      override def requestExists(principal: String, clientRequestId: String): Boolean = false
+      override def payloadMatchesOriginal(principal: String, clientRequestId: String, fundCode: String, amount: example.bankwealth.v2.domain.values.Money): Boolean = false
     }
     val effects = new CashFundPurchaseEffectsPort {
       override def pin(artifact: String, inputs: Map[String, Any]): Unit = pins += ((artifact, inputs))
@@ -101,11 +101,11 @@ final class CashFundPurchaseEarsSpec extends AnyFunSuite {
     val pins = ListBuffer.empty[(String, Map[String, Any])]
     val dispatches = ListBuffer.empty[(String, Map[String, Any])]
     val externs = new CashFundPurchaseExternPorts {
-      override def sessionAuthenticated(principal: Any): Boolean = true
+      override def sessionAuthenticated(principal: String): Boolean = true
       override def originAndCsrfValid(): Boolean = true
-      override def fundCodeActive(fundCode: Any): Boolean = false
-      override def requestExists(principal: Any, clientRequestId: Any): Boolean = false
-      override def payloadMatchesOriginal(principal: Any, clientRequestId: Any, fundCode: Any, amount: Any): Boolean = false
+      override def fundCodeActive(fundCode: String): Boolean = false
+      override def requestExists(principal: String, clientRequestId: String): Boolean = false
+      override def payloadMatchesOriginal(principal: String, clientRequestId: String, fundCode: String, amount: example.bankwealth.v2.domain.values.Money): Boolean = false
     }
     val effects = new CashFundPurchaseEffectsPort {
       override def pin(artifact: String, inputs: Map[String, Any]): Unit = pins += ((artifact, inputs))
@@ -130,11 +130,11 @@ final class CashFundPurchaseEarsSpec extends AnyFunSuite {
     val pins = ListBuffer.empty[(String, Map[String, Any])]
     val dispatches = ListBuffer.empty[(String, Map[String, Any])]
     val externs = new CashFundPurchaseExternPorts {
-      override def sessionAuthenticated(principal: Any): Boolean = true
+      override def sessionAuthenticated(principal: String): Boolean = true
       override def originAndCsrfValid(): Boolean = true
-      override def fundCodeActive(fundCode: Any): Boolean = true
-      override def requestExists(principal: Any, clientRequestId: Any): Boolean = false
-      override def payloadMatchesOriginal(principal: Any, clientRequestId: Any, fundCode: Any, amount: Any): Boolean = false
+      override def fundCodeActive(fundCode: String): Boolean = true
+      override def requestExists(principal: String, clientRequestId: String): Boolean = false
+      override def payloadMatchesOriginal(principal: String, clientRequestId: String, fundCode: String, amount: example.bankwealth.v2.domain.values.Money): Boolean = false
     }
     val effects = new CashFundPurchaseEffectsPort {
       override def pin(artifact: String, inputs: Map[String, Any]): Unit = pins += ((artifact, inputs))
@@ -172,11 +172,11 @@ final class CashFundPurchaseEarsSpec extends AnyFunSuite {
     val pins = ListBuffer.empty[(String, Map[String, Any])]
     val dispatches = ListBuffer.empty[(String, Map[String, Any])]
     val externs = new CashFundPurchaseExternPorts {
-      override def sessionAuthenticated(principal: Any): Boolean = true
+      override def sessionAuthenticated(principal: String): Boolean = true
       override def originAndCsrfValid(): Boolean = true
-      override def fundCodeActive(fundCode: Any): Boolean = true
-      override def requestExists(principal: Any, clientRequestId: Any): Boolean = false
-      override def payloadMatchesOriginal(principal: Any, clientRequestId: Any, fundCode: Any, amount: Any): Boolean = false
+      override def fundCodeActive(fundCode: String): Boolean = true
+      override def requestExists(principal: String, clientRequestId: String): Boolean = false
+      override def payloadMatchesOriginal(principal: String, clientRequestId: String, fundCode: String, amount: example.bankwealth.v2.domain.values.Money): Boolean = false
     }
     val effects = new CashFundPurchaseEffectsPort {
       override def pin(artifact: String, inputs: Map[String, Any]): Unit = pins += ((artifact, inputs))
@@ -214,11 +214,11 @@ final class CashFundPurchaseEarsSpec extends AnyFunSuite {
     val pins = ListBuffer.empty[(String, Map[String, Any])]
     val dispatches = ListBuffer.empty[(String, Map[String, Any])]
     val externs = new CashFundPurchaseExternPorts {
-      override def sessionAuthenticated(principal: Any): Boolean = true
+      override def sessionAuthenticated(principal: String): Boolean = true
       override def originAndCsrfValid(): Boolean = true
-      override def fundCodeActive(fundCode: Any): Boolean = true
-      override def requestExists(principal: Any, clientRequestId: Any): Boolean = true
-      override def payloadMatchesOriginal(principal: Any, clientRequestId: Any, fundCode: Any, amount: Any): Boolean = true
+      override def fundCodeActive(fundCode: String): Boolean = true
+      override def requestExists(principal: String, clientRequestId: String): Boolean = true
+      override def payloadMatchesOriginal(principal: String, clientRequestId: String, fundCode: String, amount: example.bankwealth.v2.domain.values.Money): Boolean = true
     }
     val effects = new CashFundPurchaseEffectsPort {
       override def pin(artifact: String, inputs: Map[String, Any]): Unit = pins += ((artifact, inputs))
@@ -245,11 +245,11 @@ final class CashFundPurchaseEarsSpec extends AnyFunSuite {
     val pins = ListBuffer.empty[(String, Map[String, Any])]
     val dispatches = ListBuffer.empty[(String, Map[String, Any])]
     val externs = new CashFundPurchaseExternPorts {
-      override def sessionAuthenticated(principal: Any): Boolean = true
+      override def sessionAuthenticated(principal: String): Boolean = true
       override def originAndCsrfValid(): Boolean = true
-      override def fundCodeActive(fundCode: Any): Boolean = true
-      override def requestExists(principal: Any, clientRequestId: Any): Boolean = true
-      override def payloadMatchesOriginal(principal: Any, clientRequestId: Any, fundCode: Any, amount: Any): Boolean = true
+      override def fundCodeActive(fundCode: String): Boolean = true
+      override def requestExists(principal: String, clientRequestId: String): Boolean = true
+      override def payloadMatchesOriginal(principal: String, clientRequestId: String, fundCode: String, amount: example.bankwealth.v2.domain.values.Money): Boolean = true
     }
     val effects = new CashFundPurchaseEffectsPort {
       override def pin(artifact: String, inputs: Map[String, Any]): Unit = pins += ((artifact, inputs))
@@ -276,11 +276,11 @@ final class CashFundPurchaseEarsSpec extends AnyFunSuite {
     val pins = ListBuffer.empty[(String, Map[String, Any])]
     val dispatches = ListBuffer.empty[(String, Map[String, Any])]
     val externs = new CashFundPurchaseExternPorts {
-      override def sessionAuthenticated(principal: Any): Boolean = true
+      override def sessionAuthenticated(principal: String): Boolean = true
       override def originAndCsrfValid(): Boolean = true
-      override def fundCodeActive(fundCode: Any): Boolean = true
-      override def requestExists(principal: Any, clientRequestId: Any): Boolean = true
-      override def payloadMatchesOriginal(principal: Any, clientRequestId: Any, fundCode: Any, amount: Any): Boolean = false
+      override def fundCodeActive(fundCode: String): Boolean = true
+      override def requestExists(principal: String, clientRequestId: String): Boolean = true
+      override def payloadMatchesOriginal(principal: String, clientRequestId: String, fundCode: String, amount: example.bankwealth.v2.domain.values.Money): Boolean = false
     }
     val effects = new CashFundPurchaseEffectsPort {
       override def pin(artifact: String, inputs: Map[String, Any]): Unit = pins += ((artifact, inputs))
@@ -305,11 +305,11 @@ final class CashFundPurchaseEarsSpec extends AnyFunSuite {
     val pins = ListBuffer.empty[(String, Map[String, Any])]
     val dispatches = ListBuffer.empty[(String, Map[String, Any])]
     val externs = new CashFundPurchaseExternPorts {
-      override def sessionAuthenticated(principal: Any): Boolean = true
+      override def sessionAuthenticated(principal: String): Boolean = true
       override def originAndCsrfValid(): Boolean = true
-      override def fundCodeActive(fundCode: Any): Boolean = true
-      override def requestExists(principal: Any, clientRequestId: Any): Boolean = true
-      override def payloadMatchesOriginal(principal: Any, clientRequestId: Any, fundCode: Any, amount: Any): Boolean = false
+      override def fundCodeActive(fundCode: String): Boolean = true
+      override def requestExists(principal: String, clientRequestId: String): Boolean = true
+      override def payloadMatchesOriginal(principal: String, clientRequestId: String, fundCode: String, amount: example.bankwealth.v2.domain.values.Money): Boolean = false
     }
     val effects = new CashFundPurchaseEffectsPort {
       override def pin(artifact: String, inputs: Map[String, Any]): Unit = pins += ((artifact, inputs))
@@ -334,11 +334,11 @@ final class CashFundPurchaseEarsSpec extends AnyFunSuite {
     val pins = ListBuffer.empty[(String, Map[String, Any])]
     val dispatches = ListBuffer.empty[(String, Map[String, Any])]
     val externs = new CashFundPurchaseExternPorts {
-      override def sessionAuthenticated(principal: Any): Boolean = false
+      override def sessionAuthenticated(principal: String): Boolean = false
       override def originAndCsrfValid(): Boolean = false
-      override def fundCodeActive(fundCode: Any): Boolean = false
-      override def requestExists(principal: Any, clientRequestId: Any): Boolean = false
-      override def payloadMatchesOriginal(principal: Any, clientRequestId: Any, fundCode: Any, amount: Any): Boolean = false
+      override def fundCodeActive(fundCode: String): Boolean = false
+      override def requestExists(principal: String, clientRequestId: String): Boolean = false
+      override def payloadMatchesOriginal(principal: String, clientRequestId: String, fundCode: String, amount: example.bankwealth.v2.domain.values.Money): Boolean = false
     }
     val effects = new CashFundPurchaseEffectsPort {
       override def pin(artifact: String, inputs: Map[String, Any]): Unit = pins += ((artifact, inputs))
@@ -365,11 +365,11 @@ final class CashFundPurchaseEarsSpec extends AnyFunSuite {
     val pins = ListBuffer.empty[(String, Map[String, Any])]
     val dispatches = ListBuffer.empty[(String, Map[String, Any])]
     val externs = new CashFundPurchaseExternPorts {
-      override def sessionAuthenticated(principal: Any): Boolean = false
+      override def sessionAuthenticated(principal: String): Boolean = false
       override def originAndCsrfValid(): Boolean = false
-      override def fundCodeActive(fundCode: Any): Boolean = false
-      override def requestExists(principal: Any, clientRequestId: Any): Boolean = false
-      override def payloadMatchesOriginal(principal: Any, clientRequestId: Any, fundCode: Any, amount: Any): Boolean = false
+      override def fundCodeActive(fundCode: String): Boolean = false
+      override def requestExists(principal: String, clientRequestId: String): Boolean = false
+      override def payloadMatchesOriginal(principal: String, clientRequestId: String, fundCode: String, amount: example.bankwealth.v2.domain.values.Money): Boolean = false
     }
     val effects = new CashFundPurchaseEffectsPort {
       override def pin(artifact: String, inputs: Map[String, Any]): Unit = pins += ((artifact, inputs))
@@ -396,11 +396,11 @@ final class CashFundPurchaseEarsSpec extends AnyFunSuite {
     val pins = ListBuffer.empty[(String, Map[String, Any])]
     val dispatches = ListBuffer.empty[(String, Map[String, Any])]
     val externs = new CashFundPurchaseExternPorts {
-      override def sessionAuthenticated(principal: Any): Boolean = false
+      override def sessionAuthenticated(principal: String): Boolean = false
       override def originAndCsrfValid(): Boolean = false
-      override def fundCodeActive(fundCode: Any): Boolean = false
-      override def requestExists(principal: Any, clientRequestId: Any): Boolean = false
-      override def payloadMatchesOriginal(principal: Any, clientRequestId: Any, fundCode: Any, amount: Any): Boolean = false
+      override def fundCodeActive(fundCode: String): Boolean = false
+      override def requestExists(principal: String, clientRequestId: String): Boolean = false
+      override def payloadMatchesOriginal(principal: String, clientRequestId: String, fundCode: String, amount: example.bankwealth.v2.domain.values.Money): Boolean = false
     }
     val effects = new CashFundPurchaseEffectsPort {
       override def pin(artifact: String, inputs: Map[String, Any]): Unit = pins += ((artifact, inputs))
@@ -427,11 +427,11 @@ final class CashFundPurchaseEarsSpec extends AnyFunSuite {
     val pins = ListBuffer.empty[(String, Map[String, Any])]
     val dispatches = ListBuffer.empty[(String, Map[String, Any])]
     val externs = new CashFundPurchaseExternPorts {
-      override def sessionAuthenticated(principal: Any): Boolean = false
+      override def sessionAuthenticated(principal: String): Boolean = false
       override def originAndCsrfValid(): Boolean = false
-      override def fundCodeActive(fundCode: Any): Boolean = false
-      override def requestExists(principal: Any, clientRequestId: Any): Boolean = false
-      override def payloadMatchesOriginal(principal: Any, clientRequestId: Any, fundCode: Any, amount: Any): Boolean = false
+      override def fundCodeActive(fundCode: String): Boolean = false
+      override def requestExists(principal: String, clientRequestId: String): Boolean = false
+      override def payloadMatchesOriginal(principal: String, clientRequestId: String, fundCode: String, amount: example.bankwealth.v2.domain.values.Money): Boolean = false
     }
     val effects = new CashFundPurchaseEffectsPort {
       override def pin(artifact: String, inputs: Map[String, Any]): Unit = pins += ((artifact, inputs))
@@ -458,11 +458,11 @@ final class CashFundPurchaseEarsSpec extends AnyFunSuite {
     val pins = ListBuffer.empty[(String, Map[String, Any])]
     val dispatches = ListBuffer.empty[(String, Map[String, Any])]
     val externs = new CashFundPurchaseExternPorts {
-      override def sessionAuthenticated(principal: Any): Boolean = false
+      override def sessionAuthenticated(principal: String): Boolean = false
       override def originAndCsrfValid(): Boolean = false
-      override def fundCodeActive(fundCode: Any): Boolean = false
-      override def requestExists(principal: Any, clientRequestId: Any): Boolean = false
-      override def payloadMatchesOriginal(principal: Any, clientRequestId: Any, fundCode: Any, amount: Any): Boolean = false
+      override def fundCodeActive(fundCode: String): Boolean = false
+      override def requestExists(principal: String, clientRequestId: String): Boolean = false
+      override def payloadMatchesOriginal(principal: String, clientRequestId: String, fundCode: String, amount: example.bankwealth.v2.domain.values.Money): Boolean = false
     }
     val effects = new CashFundPurchaseEffectsPort {
       override def pin(artifact: String, inputs: Map[String, Any]): Unit = pins += ((artifact, inputs))
@@ -489,11 +489,11 @@ final class CashFundPurchaseEarsSpec extends AnyFunSuite {
     val pins = ListBuffer.empty[(String, Map[String, Any])]
     val dispatches = ListBuffer.empty[(String, Map[String, Any])]
     val externs = new CashFundPurchaseExternPorts {
-      override def sessionAuthenticated(principal: Any): Boolean = false
+      override def sessionAuthenticated(principal: String): Boolean = false
       override def originAndCsrfValid(): Boolean = false
-      override def fundCodeActive(fundCode: Any): Boolean = false
-      override def requestExists(principal: Any, clientRequestId: Any): Boolean = false
-      override def payloadMatchesOriginal(principal: Any, clientRequestId: Any, fundCode: Any, amount: Any): Boolean = false
+      override def fundCodeActive(fundCode: String): Boolean = false
+      override def requestExists(principal: String, clientRequestId: String): Boolean = false
+      override def payloadMatchesOriginal(principal: String, clientRequestId: String, fundCode: String, amount: example.bankwealth.v2.domain.values.Money): Boolean = false
     }
     val effects = new CashFundPurchaseEffectsPort {
       override def pin(artifact: String, inputs: Map[String, Any]): Unit = pins += ((artifact, inputs))
